@@ -12,10 +12,56 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const sidebarToggle = document.querySelector('.sidebar-toggle');
+    const sidebar = document.querySelector('#app-sidebar');
     if (sidebarToggle) {
-        sidebarToggle.addEventListener('click', function () {
-            const isExpanded = document.body.classList.toggle('sidebar-collapsed');
+        const setSidebarExpanded = (isExpanded) => {
+            document.body.classList.toggle('sidebar-collapsed', isExpanded);
             sidebarToggle.setAttribute('aria-expanded', String(isExpanded));
+            sidebarToggle.setAttribute('aria-label', isExpanded ? 'Close navigation' : 'Open navigation');
+            if (sidebar) {
+                const isHidden = window.innerWidth <= 767 && !isExpanded;
+                sidebar.setAttribute('aria-hidden', String(isHidden));
+                sidebar.inert = isHidden;
+            }
+        };
+
+        const closeSidebar = () => {
+            setSidebarExpanded(false);
+        };
+
+        sidebarToggle.addEventListener('click', function () {
+            setSidebarExpanded(!document.body.classList.contains('sidebar-collapsed'));
+        });
+
+        if (sidebar) {
+            const isMobile = window.innerWidth <= 767;
+            sidebar.setAttribute('aria-hidden', String(isMobile));
+            sidebar.inert = isMobile;
+            sidebar.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', closeSidebar);
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (
+                document.body.classList.contains('sidebar-collapsed')
+                && sidebar
+                && !sidebar.contains(event.target)
+                && !sidebarToggle.contains(event.target)
+            ) {
+                closeSidebar();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.body.classList.contains('sidebar-collapsed')) {
+                closeSidebar();
+                sidebarToggle.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            closeSidebar();
         });
     }
 

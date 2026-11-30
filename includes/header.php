@@ -20,12 +20,12 @@ unset($_SESSION['flash']);
                     extend: {
                         colors: {
                             house: {
-                                50: '#eff8f5',
-                                100: '#d9eee7',
-                                500: '#168477',
-                                600: '#116f65',
-                                700: '#125b54',
-                                900: '#142b28'
+                                50: '#f8f5ff',
+                                100: '#eee6ff',
+                                500: '#7625f5',
+                                600: '#681de0',
+                                700: '#5b16d6',
+                                900: '#27124b'
                             },
                             brass: '#c58a36'
                         },
@@ -46,7 +46,7 @@ unset($_SESSION['flash']);
             <?php include __DIR__ . '/sidebar.php'; ?>
             <div class="main-panel min-w-0 flex-1">
                 <header class="topbar sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-                    <button class="sidebar-toggle rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm" type="button" aria-label="Toggle menu" aria-expanded="false">
+                    <button class="sidebar-toggle rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm" type="button" aria-label="Open navigation" aria-controls="app-sidebar" aria-expanded="false">
                         <span></span>
                         <span></span>
                         <span></span>
